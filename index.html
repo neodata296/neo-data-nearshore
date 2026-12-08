@@ -321,18 +321,15 @@
 
     <!-- CONTACT -->
     <section class="section section--alt" id="formulaire">
-      <div class="container split split--contact">
-        <div class="contact-info reveal">
-          <h3 class="subtitle subtitle--first">Nous contacter</h3>
-          <div class="contact-item"><span>Interlocuteur commercial</span><strong>Madjid Rouar</strong><a href="mailto:mroua@neo-data.com">mroua@neo-data.com</a></div>
-          <div class="contact-item"><span>Suivi opérationnel</span><strong>Zineb Chamma</strong><a href="mailto:zchamma@neo-data.com">zchamma@neo-data.com</a></div>
-          <div class="contact-item"><span>Adresse</span><strong>34/34S route de Birtouta, Khraissia</strong><em>16004 Alger, Algérie</em></div>
-        </div>
+      <div class="container narrow">
+        <h2 class="title reveal">Nous <b>contacter</b></h2>
+        <p class="section__intro reveal">Écrivez-nous : votre message est transmis directement à notre équipe, qui vous répond rapidement.</p>
         <form class="form reveal" id="contactForm">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
           <label>Nom<input type="text" name="nom" required></label>
           <label>Entreprise<input type="text" name="entreprise"></label>
           <label>E-mail<input type="email" name="email" required></label>
-          <label>Message<textarea name="message" rows="4" required></textarea></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
           <button type="submit" class="btn">Envoyer</button>
           <p class="form__status" id="formStatus" role="status"></p>
         </form>

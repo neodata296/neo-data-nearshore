@@ -266,7 +266,7 @@ details p{padding:0 24px 20px;color:rgba(255,255,255,.85);font-size:.94rem;anima
 .footer::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad)}
 .footer__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px}
 .logo--footer{margin-bottom:12px}
-.logo--footer img{height:44px;filter:brightness(0) invert(1)}
+.logo--footer img{height:48px;filter:none;background:#fff;padding:6px 14px;border-radius:14px}
 .logo--footer{color:#fff}
 .footer h4{color:#fff;margin-bottom:14px;font-size:.95rem;letter-spacing:1px;text-transform:uppercase}
 .footer a:not(.logo){display:block;padding:4px 0;transition:color .2s,padding-left .25s}

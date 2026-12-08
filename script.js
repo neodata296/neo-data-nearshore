@@ -56,18 +56,43 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 // (à remplacer par un vrai envoi serveur, ex. Formspree, si besoin)
 const form = document.getElementById("contactForm");
 const status = document.getElementById("formStatus");
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const en = currentLang === "en";
+  const btn = form.querySelector('button[type="submit"]');
   const d = new FormData(form);
-  const subject = encodeURIComponent(
-    "Demande de contact - " + (d.get("entreprise") || d.get("nom")),
+  d.append(
+    "_subject",
+    (en
+      ? "Nearshore website - contact request: "
+      : "Site nearshore - demande de contact : ") +
+      (d.get("entreprise") || d.get("nom")),
   );
-  const body = encodeURIComponent(
-    `Nom : ${d.get("nom")}\nEntreprise : ${d.get("entreprise")}\nE-mail : ${d.get("email")}\n\n${d.get("message")}`,
-  );
-  window.location.href = `mailto:mroua@neo-data.com?subject=${subject}&body=${body}`;
-  status.textContent =
-    "Votre application de messagerie va s'ouvrir pour finaliser l'envoi.";
+  d.append("_cc", "mroua@neo-data.com");
+  d.append("_template", "table");
+  d.append("_captcha", "false");
+  d.append("_replyto", d.get("email"));
+  btn.disabled = true;
+  status.textContent = en ? "Sending…" : "Envoi en cours…";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/zchamma@neo-data.com", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: d,
+    });
+    const j = await r.json();
+    if (!r.ok || !(j.success === true || j.success === "true"))
+      throw new Error("send failed");
+    status.textContent = en
+      ? EN_MISC.ok
+      : "Merci ! Votre message a bien été envoyé, nous vous répondons rapidement.";
+    form.reset();
+  } catch (err) {
+    status.textContent = en
+      ? EN_MISC.err
+      : "L'envoi a échoué. Réessayez dans un instant ou écrivez-nous à zchamma@neo-data.com.";
+  }
+  btn.disabled = false;
 });
 
 // Logos défilants : on duplique la piste pour une boucle sans coupure
@@ -338,10 +363,9 @@ const EN = {
   "Prêt à externaliser <br>vos opérations ?":
     "Ready to outsource <br>your operations?",
   "Nous contacter": "Contact us",
-  "Interlocuteur commercial": "Sales contact",
-  "Suivi opérationnel": "Operations follow-up",
-  Adresse: "Address",
-  "16004 Alger, Algérie": "16004 Algiers, Algeria",
+  "Nous <b>contacter</b>": "Contact <b>us</b>",
+  "Écrivez-nous : votre message est transmis directement à notre équipe, qui vous répond rapidement.":
+    "Write to us: your message goes straight to our team, who will reply shortly.",
   Envoyer: "Send",
   "Solutions d'externalisation nearshore": "Nearshore outsourcing solutions",
   "À propos": "About",
@@ -362,8 +386,8 @@ const EN_LABELS = {
   Message: "Message",
 };
 const EN_MISC = {
-  status: "Your email application will open to finish sending.",
-  subject: "Contact request - ",
+  ok: "Thank you! Your message has been sent, we will reply shortly.",
+  err: "Sending failed. Please try again in a moment or email us at zchamma@neo-data.com.",
 };
 const norm = (s) =>
   s
